@@ -191,7 +191,7 @@ Page {
                 }
             }
             var delta = Math.round((mouse.x - pressX) / Theme.itemSizeSmall)
-            app.hz = Math.max(1, Math.min(25, pressHz + delta)) | 0
+            app.hz = Math.max(slider.minimumValue, Math.min(slider.maximumValue, pressHz + delta)) | 0
         }
 
         onReleased: {
