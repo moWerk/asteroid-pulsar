@@ -75,3 +75,16 @@ Not checked on the Jolla Tablet (4.6) or the Jolla 1 (3.4).
 Disclosure: LLMGD-3 · origin O0 (prompted by a forum post and the author's direction; LLM-rewritten; spacing set and strobe tested by the author on a Jolla C2; self-graded)
 LLMGD: v0.3; assurance=A3; flags=U,T; origin={O0:.6,O1:.4}; origin_headline=O0; scope=code+packaging+docs; graded-by=claude-opus-5-5; retrieval=author-side
 ```
+
+## Credits
+
+- Pulsar began as an [AsteroidOS](https://asteroidos.org/) watch app by
+  the author; the watch version is on the `main` branch.
+- App developer **poetaster** pointed out that these ports need no
+  compiled code (1.1.0, pure QML).
+- Forum user **nthn** pointed out that Silica is more than a transparent
+  theme (1.2.0, Silica controls).
+- The flash glyph is from [ionicons](https://ionic.io/ionicons) (MIT,
+  `qml/images/LICENSE-ionicons`).
+
+Release history: [CHANGELOG.md](CHANGELOG.md).
