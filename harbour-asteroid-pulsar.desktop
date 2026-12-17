@@ -7,7 +7,8 @@ Name=Pulsar
 Comment=A stroboscope
 
 [X-Sailjail]
-# Sandboxed. The app raises the display brightness through the display settings while it runs.
+# Sandboxed, no permissions. The GitHub build raises the display brightness through the display
+# settings while it runs; the Jolla Store build leaves it alone (the store does not allow it).
 OrganizationName=net.mowerk
 ApplicationName=harbour-asteroid-pulsar
 Permissions=

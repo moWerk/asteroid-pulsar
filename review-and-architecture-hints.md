@@ -17,14 +17,15 @@ The port was written by an LLM (Claude), directed and tested by the author, who 
 ## Architecture
 
 - `qml/harbour-asteroid-pulsar.qml`: the Silica `ApplicationWindow`. It holds the rate and the on/off state, stops the strobe when the app leaves the screen, and draws the cover (flash glyph and rate).
-- `qml/pages/StrobePage.qml` (about 210 lines): a Silica `Page`. Header, RPM readout, start button, rate `Slider` (1 to 25 Hz); the full-screen strobe with tap to stop and drag to adjust. It also raises the display brightness to maximum through `org.nemomobile.systemsettings` and restores it in `Component.onDestruction`.
+- `qml/pages/StrobePage.qml` (about 210 lines): a Silica `Page`. Header, RPM readout, start button, rate `Slider` (1 to 25 Hz); the full-screen strobe with tap to stop and drag to adjust. It keeps the display on while the strobe runs.
+- `qml/pages/Brightness.qml`: full brightness while the app runs, restored in `Component.onDestruction` (`org.nemomobile.systemsettings`); replaced by `store/Brightness.qml`, an empty item, in the Jolla Store build.
 - `qml/images/`: the flash glyph (ionicons, MIT), tinted by `HighlightImage`.
 - Packaging: pure QML, no binary. `Exec=sailfish-qml harbour-asteroid-pulsar` (package `libsailfishapp-launcher`), the `.pro` is `TEMPLATE = aux` with plain `INSTALLS`, and the spec is `BuildArch: noarch` with an xz payload (rpm 4.14 on SailfishOS 3.4 can not unpack the zstd of newer SDKs).
 
 ## Read these first
 
 1. `StrobePage.qml`: how the flash timing is driven. A QML `Timer` and the frame rate limit how precise the strobe can be. The readout does claim more than the display gives: at 25 Hz the half period is 20 ms, 1.2 frames at 60 Hz, so the flash phases alternate between one and two frames, while the label shows `hz * 60` RPM as an exact integer.
-2. The brightness handling at the top of `StrobePage.qml`.
+2. The brightness handling in `Brightness.qml`.
 
 ## Skim
 
@@ -36,7 +37,7 @@ Icons, translations, packaging.
 ## Worth questioning
 
 - The brightness is restored only on a clean exit (`Component.onDestruction`). If the app is killed, the display stays at maximum. Restoring it whenever the app leaves the screen would cover a kill in the background, but changes what the user sees (the home screen is no longer at full brightness while Pulsar is open in the background), so it waits for the author's decision.
-- The `org.nemomobile.systemsettings` import keeps the app out of the Jolla Store. The author's plan: a store build without the brightness control, and this build for OpenRepos.
+- `org.nemomobile.systemsettings` is refused by the Jolla Store, so the store build (`mb2 build -- --with store`) installs `store/Brightness.qml`, an empty item, in place of `qml/pages/Brightness.qml` and drops the systemsettings requirement. The GitHub build keeps the brightness.
 
 ## How it was tested
 

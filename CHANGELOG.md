@@ -7,7 +7,12 @@ without a tag were not released.
 
 ## Unreleased
 
-Nothing on screen changes.
+- A Jolla Store build (`mb2 build -- --with store`) without the brightness
+  control, which the store does not allow; it installs `store/Brightness.qml`,
+  an empty item, in place of `qml/pages/Brightness.qml`. The GitHub build
+  still raises the brightness while the app runs.
+
+Under the hood:
 - The drag on the running strobe takes the rate limits from the slider,
   so 1 and 25 Hz are written once.
 - The .desktop comment says the brightness is raised while the app runs,

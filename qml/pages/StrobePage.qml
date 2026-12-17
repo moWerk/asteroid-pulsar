@@ -17,7 +17,6 @@
 
 import QtQuick 2.6
 import Sailfish.Silica 1.0
-import org.nemomobile.systemsettings 1.0
 import Nemo.KeepAlive 1.2
 
 Page {
@@ -25,23 +24,10 @@ Page {
 
     allowedOrientations: Orientation.Portrait
 
-    property int startBrightness: -1
-
     DisplayBlanking { preventBlanking: app.strobeOn }
 
-    // Full brightness while the app runs, restored when it closes.
-    DisplaySettings {
-        id: displaySettings
-        onBrightnessChanged: {
-            if (page.startBrightness !== -1) return
-            page.startBrightness = brightness
-            brightness = maximumBrightness
-        }
-    }
-    Component.onDestruction: {
-        if (startBrightness !== -1)
-            displaySettings.brightness = startBrightness
-    }
+    // Full brightness while the app runs (not in the Jolla Store build, see Brightness.qml)
+    Brightness { }
 
     PageHeader {
         id: header

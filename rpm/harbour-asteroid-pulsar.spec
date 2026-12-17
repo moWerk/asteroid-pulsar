@@ -1,9 +1,13 @@
 # xz, not zstd: rpm on SailfishOS 3.4 can not unpack zstd payloads
 %define _binary_payload w6.xzdio
 
+# The Jolla Store build: mb2 build -- --with store. No brightness control (the store refuses
+# org.nemomobile.systemsettings), so store/Brightness.qml replaces qml/pages/Brightness.qml.
+%bcond_with store
+
 Name:       harbour-asteroid-pulsar
 Summary:    Pulsar, a stroboscope
-Version:    1.2.0
+Version:    1.3.0
 Release:    1
 License:    GPLv3+
 URL:        https://github.com/moWerk/asteroid-pulsar
@@ -12,7 +16,9 @@ BuildArch:  noarch
 Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   libsailfishapp-launcher
 Requires:   libkeepalive
+%if %{without store}
 Requires:   nemo-qml-plugin-systemsettings
+%endif
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5Qml)
 BuildRequires:  pkgconfig(Qt5Quick)
@@ -35,6 +41,9 @@ readout for mechanical work. Ported from AsteroidOS.
 desktop-file-install --delete-original \
     --dir %{buildroot}%{_datadir}/applications \
     %{buildroot}%{_datadir}/applications/*.desktop
+%if %{with store}
+install -m 644 store/Brightness.qml %{buildroot}%{_datadir}/%{name}/qml/pages/Brightness.qml
+%endif
 
 %files
 %defattr(-,root,root,-)

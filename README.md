@@ -21,10 +21,12 @@ The `sailfishos` branch is the SailfishOS version, built for Sailfish OS
 5.1 on aarch64 and run on a Jolla C2. Since 1.2.0 the controls are
 SailfishOS's own (see below); the strobe fills the whole screen when it runs.
 
-- The brightness is raised to maximum while the app runs and set back
-  when it closes normally, as on the watch. If the app is killed, the
-  brightness stays at maximum.
-- Install: `devel-su pkcon install-local harbour-asteroid-pulsar-1.2.0-1.noarch.rpm`
+- This build raises the brightness to maximum while the app runs and sets
+  it back when it closes normally, as on the watch. If the app is killed,
+  the brightness stays at maximum. The Jolla Store version leaves the
+  brightness alone (the store does not allow apps to set it); it is built
+  with `mb2 -t SailfishOS-5.1.0.11-aarch64 build -- --with store`.
+- Install: `devel-su pkcon install-local harbour-asteroid-pulsar-1.3.0-1.noarch.rpm`
 - Build: `mb2 -t SailfishOS-5.1.0.11-aarch64 build` with the Sailfish
   Platform SDK.
 - Photosensitivity: a strobe at up to 25 Hz on a phone screen is a lot
