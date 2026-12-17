@@ -141,13 +141,15 @@ Page {
         onTriggered: hzFeedbackLabel.opacity = 0
     }
 
-    // While strobing: a tap stops, a horizontal drag changes the rate.
+    // While strobing: a double tap stops, a horizontal drag changes the rate.
+    // A single tap stopped it before, and holding or turning the phone in the hand did too.
     MouseArea {
         anchors.fill: parent
         enabled: app.strobeOn
 
         property bool tracking:    false
         property bool axisDecided: false
+        property bool lastWasTap:  false
         property real pressX:      0
         property real pressY:      0
         property int  pressHz:     0
@@ -181,14 +183,20 @@ Page {
         }
 
         onReleased: {
-            if (!tracking) app.strobeOn = false
+            lastWasTap      = !tracking
             tracking        = false
             axisDecided     = false
             preventStealing = false
             hzHideTimer.restart()
         }
 
+        // only two taps stop it, not a drag followed by a tap
+        onDoubleClicked: {
+            if (lastWasTap) app.strobeOn = false
+        }
+
         onCanceled: {
+            lastWasTap      = false
             tracking        = false
             axisDecided     = false
             preventStealing = false

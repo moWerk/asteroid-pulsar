@@ -10,7 +10,7 @@ Pulsar
 
 A screen strobe, ported from the AsteroidOS smartwatch app.
 
-Tap the round button and the whole screen flashes at the rate you set, from 1 to 25 flashes per second; the readout shows it in RPM. Drag along the running strobe to change the rate, tap to stop it.
+Tap the round button and the whole screen flashes at the rate you set, from 1 to 25 flashes per second; the readout shows it in RPM. Drag along the running strobe to change the rate, double tap to stop it.
 
 Use it to check the speed of a turntable, a fan or a wheel, as a beacon, or for a bit of fun. The screen stays on while the strobe runs.
 
@@ -48,8 +48,14 @@ https://raw.githubusercontent.com/moWerk/asteroid-pulsar/sailfishos/store/icon-1
 
 ## Screenshots (1 to 3, at least 1080 px wide)
 
-TODO: the author's shots on the Jolla Phone 2026.
+1. https://raw.githubusercontent.com/moWerk/asteroid-pulsar/sailfishos/store/screenshot-strobe-1080x2378.jpg
+
+Taken by the author on the Jolla Phone 2026 (1032 x 2272, 2026-12-17): the strobe page at
+10 Hz (600 RPM). Scaled by 1.047 to the 1080 px width the form asks for.
 
 ## Cover image (1080x540)
 
-TODO: the author's choice.
+https://raw.githubusercontent.com/moWerk/asteroid-pulsar/sailfishos/store/cover-1080x540.jpg
+
+The author's image (made with Grok, 1408 x 1408): a phone with a bright screen on a dark
+table, bokeh lights behind. Cropped to a 1408 x 704 band from y = 470, scaled to 1080 x 540.

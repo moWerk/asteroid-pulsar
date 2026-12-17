@@ -12,6 +12,10 @@ without a tag were not released.
   an empty item, in place of `qml/pages/Brightness.qml`. The GitHub build
   still raises the brightness while the app runs.
 
+On screen:
+- A double tap stops the running strobe. A single tap did, and so did
+  holding or turning the phone in the hand.
+
 Under the hood:
 - The drag on the running strobe takes the rate limits from the slider,
   so 1 and 25 Hz are written once.
