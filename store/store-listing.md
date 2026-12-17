@@ -35,7 +35,7 @@ Utilities
 
 The store build, not the GitHub release asset (that one also sets the brightness, which the
 store refuses): /srv/build/sailfish-sdk/out/keep/pulsar-store-1.3.0/harbour-asteroid-pulsar-1.3.0-1.noarch.rpm
-(built with `mb2 -t SailfishOS-5.1.0.11-aarch64 build -- --with store`; passed rpmvalidation on
+(built with `mb2 -t SailfishOS-5.1.0.11-aarch64 build -- --with store` from d1512a7; passed rpmvalidation on
 the SailfishOS-5.1.0.11-aarch64 target, 2026-12-17)
 
 ## Device type
